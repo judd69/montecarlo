@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Quantora — Browser Greeks Studio</title>
+    <meta
+      name="description"
+      content="Client-side Monte Carlo Greeks calculator built from the Quantora research model: local-first pricing and sensitivity analysis in the browser."
+    />
+    <meta property="og:title" content="Quantora — Browser Greeks Studio" />
+    <meta property="og:description" content="Explore Monte Carlo option pricing and live Greeks privately in your browser." />
+    <meta property="og:type" content="website" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div id="toast" class="toast" aria-live="polite">Result copied</div>
+
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark">Q</div>
+        <div>
+          <p class="eyebrow">Quantora</p>
+          <p class="brand-sub">Greeks Studio</p>
+        </div>
+      </div>
+
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#theory">Theory</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#calculator">Calculator</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="installButton" class="ghost-btn small hidden" type="button">Install app</button>
+        <a href="#calculator" class="pill">Try live demo</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero section-shell">
+        <div class="hero-copy">
+          <div class="badge-row">
+            <span class="mini-badge">Monte Carlo × AD</span>
+            <span class="mini-badge muted">No install</span>
+          </div>
+
+          <p class="eyebrow accent">Local-first pricing intelligence</p>
+          <h1>Run advanced option pricing in the browser — without the technical friction.</h1>
+          <p class="lead">
+            Built from the Quantora research model, this browser-native platform turns difficult quantitative
+            finance ideas into a clean product users can actually open and use locally. No backend,
+            no Python setup, and no overcomplicated workflow.
+          </p>
+
+          <div class="cta-row">
+            <a href="#calculator" class="primary-btn">Use the calculator</a>
+            <a href="#theory" class="ghost-btn">Why this works</a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <span class="stat-value">1 click</span>
+              <span class="stat-label">installable when you want it</span>
+            </div>
+            <div>
+              <span class="stat-value">100% client</span>
+              <span class="stat-label">private by default</span>
+            </div>
+            <div>
+              <span class="stat-value">instant</span>
+              <span class="stat-label">fast local calculations</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="panel-header">
+            <span class="dot red"></span>
+            <span class="dot amber"></span>
+            <span class="dot green"></span>
+            <span class="filename">greeks-live.js</span>
+          </div>
+
+          <div class="formula-stack">
+            <div class="math-box">
+              <div class="katex-render">$$\frac{\partial}{\partial S_0}\mathbb{E}[f(S_T)] = \mathbb{E}\left[\frac{\partial f}{\partial S_T}\frac{\partial S_T}{\partial S_0}\right]$$</div>
+            </div>
+            <div class="mini-grid">
+              <div>
+                <span class="mini-label">Price</span>
+                <strong id="hero-price">$0.00</strong>
+              </div>
+              <div>
+                <span class="mini-label">Delta</span>
+                <strong id="hero-delta">0.0000</strong>
+              </div>
+              <div>
+                <span class="mini-label">Gamma</span>
+                <strong id="hero-gamma">0.0000</strong>
+              </div>
+              <div>
+                <span class="mini-label">Vega</span>
+                <strong id="hero-vega">0.0000</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-row section-shell" aria-label="Trust highlights">
+        <div class="trust-item">Local-first workflow</div>
+        <div class="trust-item">Browser-native UX</div>
+        <div class="trust-item">Theory-backed model</div>
+        <div class="trust-item">No backend friction</div>
+      </section>
+
+      <section id="theory" class="section-shell theory-block">
+        <div class="section-heading">
+          <p class="eyebrow accent">Why this matters</p>
+          <h2>The theory is strong. The experience needs to feel premium.</h2>
+        </div>
+
+        <div class="theory-grid">
+          <article class="info-card">
+            <div class="card-icon">01</div>
+            <h3>Pathwise differentiation</h3>
+            <p>
+              Instead of bumping inputs and re-running expensive simulations, the model differentiates
+              through the same estimator that generates the price. That reduces tuning noise and keeps the
+              logic aligned with the thesis.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon">02</div>
+            <h3>Better than finite differences</h3>
+            <p>
+              Traditional bump-and-reprice methods add bias and noise. The browser product showcases a
+              cleaner, more explainable sensitivity workflow that is easier for users to trust.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon">03</div>
+            <h3>Built for local users</h3>
+            <p>
+              This is designed for people who want an intuitive tool without installations, data uploads,
+              or account creation. A static browser app lowers the barrier to entry dramatically.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="comparison" class="section-shell insight-block">
+        <div class="section-heading narrow">
+          <p class="eyebrow accent">Scenario comparison</p>
+          <h2>See how the model reacts under different market moves.</h2>
+        </div>
+
+        <div class="comparison-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <span>Price outlook</span>
+              <span class="chip">Live model</span>
+            </div>
+            <canvas id="scenarioChart" width="640" height="280" aria-label="Scenario price chart"></canvas>
+          </div>
+
+          <div class="scenario-panel">
+            <div class="scenario-item scenario-base">
+              <div>
+                <span class="scenario-name">Baseline</span>
+                <small>Current assumptions</small>
+              </div>
+              <strong id="scenarioBaseline">$0.00</strong>
+            </div>
+            <div class="scenario-item scenario-up">
+              <div>
+                <span class="scenario-name">Bull</span>
+                <small>Spot +10%</small>
+              </div>
+              <strong id="scenarioBull">$0.00</strong>
+            </div>
+            <div class="scenario-item scenario-down">
+              <div>
+                <span class="scenario-name">Bear</span>
+                <small>Spot -10%</small>
+              </div>
+              <strong id="scenarioBear">$0.00</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell value-block">
+        <div class="section-heading narrow">
+          <p class="eyebrow accent">Launch value</p>
+          <h2>Designed to feel like a premium product, not a technical demo.</h2>
+        </div>
+
+        <div class="value-grid">
+          <article class="value-card">
+            <span class="value-label">For users</span>
+            <h3>Instant access</h3>
+            <p>Open a page, change inputs, and immediately compare outcomes without a sign-up flow.</p>
+          </article>
+          <article class="value-card">
+            <span class="value-label">For research</span>
+            <h3>Clear comparison</h3>
+            <p>Benchmark the simulation against Black-Scholes to explain model behavior more transparently.</p>
+          </article>
+          <article class="value-card">
+            <span class="value-label">For product</span>
+            <h3>Offline-ready</h3>
+            <p>Install it as an app and keep the experience smooth even when internet access is limited.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-shell testimonial-block">
+        <div class="section-heading narrow">
+          <p class="eyebrow accent">Signal</p>
+          <h2>Positioned like a serious startup-ready product.</h2>
+        </div>
+
+        <div class="testimonial-grid">
+          <blockquote>
+            “This feels like an actual product story: elegant, educational, and memorable.”
+            <footer>— Product perspective</footer>
+          </blockquote>
+          <blockquote>
+            “The browser-first model removes the typical friction from quantitative tools.”
+            <footer>— User experience lens</footer>
+          </blockquote>
+          <blockquote>
+            “A strong thesis becomes much easier to trust when the UX looks premium and behaves like a real app.”
+            <footer>— Strategy view</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <section id="calculator" class="section-shell calculator-shell">
+        <div class="section-heading">
+          <p class="eyebrow accent">Live calculator</p>
+          <h2>Real pricing, live Greeks, browser-native.</h2>
+        </div>
+
+        <div class="calculator-grid">
+          <form id="pricing-form" class="input-panel" autocomplete="off">
+            <div class="field-row double">
+              <label>
+                <span>Option type</span>
+                <select id="optionType">
+                  <option value="call">Call</option>
+                  <option value="put">Put</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Paths</span>
+                <input id="paths" type="number" min="1000" max="500000" step="1000" value="20000" />
+              </label>
+            </div>
+
+            <div class="field-row triple">
+              <label>
+                <span>Spot S₀</span>
+                <input id="spot" type="number" min="1" step="0.1" value="100" />
+              </label>
+              <label>
+                <span>Strike K</span>
+                <input id="strike" type="number" min="1" step="0.1" value="100" />
+              </label>
+              <label>
+                <span>Time T</span>
+                <input id="time" type="number" min="0.01" max="5" step="0.01" value="1" />
+              </label>
+            </div>
+
+            <div class="field-row triple">
+              <label>
+                <span>Rate r</span>
+                <input id="rate" type="number" min="-0.2" max="1" step="0.001" value="0.05" />
+              </label>
+              <label>
+                <span>Volatility σ</span>
+                <input id="volatility" type="number" min="0.01" max="3" step="0.001" value="0.2" />
+              </label>
+              <label>
+                <span>Steps</span>
+                <input id="steps" type="number" min="1" max="200" step="1" value="60" />
+              </label>
+            </div>
+
+            <div class="button-row">
+              <button type="submit" class="primary-btn">Calculate</button>
+              <button type="button" id="fill-demo" class="ghost-btn small">Load demo</button>
+              <button type="button" id="copyResult" class="ghost-btn small">Copy result</button>
+            </div>
+          </form>
+
+          <div class="results-panel">
+            <div class="result-card highlight">
+              <span class="metric-label">Price</span>
+              <strong id="priceValue">$0.00</strong>
+            </div>
+
+            <div class="result-grid">
+              <div class="result-card">
+                <span class="metric-label">Delta</span>
+                <strong id="deltaValue">0.0000</strong>
+              </div>
+              <div class="result-card">
+                <span class="metric-label">Gamma</span>
+                <strong id="gammaValue">0.0000</strong>
+              </div>
+              <div class="result-card">
+                <span class="metric-label">Vega</span>
+                <strong id="vegaValue">0.0000</strong>
+              </div>
+              <div class="result-card">
+                <span class="metric-label">Theta</span>
+                <strong id="thetaValue">0.0000</strong>
+              </div>
+            </div>
+
+            <div class="compare-box">
+              <div class="compare-head">
+                <span>Benchmark</span>
+                <span class="compare-badge">Black-Scholes</span>
+              </div>
+              <div class="compare-item">
+                <span>MC estimate</span>
+                <strong id="mcBenchmark">$0.00</strong>
+              </div>
+              <div class="compare-item">
+                <span>Analytic price</span>
+                <strong id="bsBenchmark">$0.00</strong>
+              </div>
+              <div class="compare-item accent-row">
+                <span>Difference</span>
+                <strong id="diffBenchmark">$0.00</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell cta-shell">
+        <div class="cta-panel">
+          <div>
+            <p class="eyebrow accent">Ready to launch</p>
+            <h2>Turn this into the public-facing entry point for your product story.</h2>
+          </div>
+          <a href="#calculator" class="primary-btn large">Launch the live tool</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built around the Quantora model: the theory is strong, and the browser is the right user-facing layer.</p>
+    </footer>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/contrib/auto-render.min.js"></script>
+    <script defer src="script.js"></script>
+  </body>
+</html>
